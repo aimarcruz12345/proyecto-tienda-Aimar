@@ -1,0 +1,13 @@
+{% extends 'extras/navegacion.html' %}
+{% block pag %}
+
+<h1>Listado de Tiendas</h1>
+
+<ul>
+    {% for store in stores %}
+        <li>{{ store.name }} - ${{ store.price }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
+

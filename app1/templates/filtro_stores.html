@@ -1,0 +1,22 @@
+{% extends 'extras/navegacion.html' %}
+{% load static %}
+{% block pag %}
+
+<h1>Buscar Tienda</h1>
+
+<form method="GET">
+    {% csrf_token %}
+    <input type="text" id="kword" name="kword" placeholder="Ingrese la tienda aqui">
+    <button type="submit">Buscar</button>
+</form>
+
+<h3>Lista de resultados de tiendas</h3>
+<ul>
+    {% for e in tiendas %}
+        <li>{{ e.name }} - {{ e.description }}</li>
+    {% empty %}
+        <li>No hay tiendas que mostrar</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
